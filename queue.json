@@ -1,13 +1,5 @@
 [
   {
-    "id": "SH005",
-    "video": "media/SH005.mp4",
-    "cover": null,
-    "caption": "Your credit card statement has a warning box. Researchers found fewer than 1 in 100 accounts switched to the payment it suggests. 📦\n\nPay only the minimum on $5,000 and it takes about 15 years and roughly $7,600 in interest. Pay a fixed $143 instead (the very same first minimum) and it's under 5 years and about $3,200.\n\nWhy? $93 of that first payment is interest. Only $50 touches the debt.\n\nFind the box on your statement tonight. Have you ever actually read it? 👇\n\nExample: $5,000 balance, 22.36% APR (Fed average), minimum = 1% + interest, no new charges. Min is fictional. Not financial advice.\n\n▶ More money psychology on YouTube, link in bio\n#CreditCardDebt #PersonalFinance #MoneyTips #MinimumPayment #DebtFree",
-    "at": "2026-12-11T01:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "EP001_C",
     "video": "media/EP001_C.mp4",
     "cover": "media/EP001_C.jpg",
@@ -125,6 +117,14 @@
     "cover": "media/SH004_BNPL.jpg",
     "caption": "Did you tap \"Pay in 4\" on Cyber Monday? Your last payment lands January 11. 📅\n\n\"Pay in 4\" is interest-free… so who's paying for it? 🤫\n\nHint: the store pays the lender about double what a card costs, because shoppers who split a price buy more.\n\nBefore the next sale: put all four due dates in your calendar.\n\nWhat's the weirdest thing you've seen split into 4? 👇\n\nMr. Later is fictional. Not financial advice; terms vary by provider.\n#BuyNowPayLater #PayIn4 #MoneyPsychology #PersonalFinance",
     "at": "2026-12-07T01:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "SH005",
+    "video": "media/SH005.mp4",
+    "cover": null,
+    "caption": "Your credit card statement has a warning box. Almost no one switches to the payment it suggests. 📦\n\nResearchers found fewer than 1 in 100 accounts did. Here's what it costs on $5,000:\n\nPay only the minimum: about 15 years and roughly $7,600 in interest.\nPay a fixed $143 (the very same first minimum): under 5 years and about $3,200.\n\nWhy? $93 of that first payment is interest. Only $50 touches the debt.\n\nFind the box on your statement tonight 📌\nHave you ever actually read it? 👇\n\nExample: $5,000 balance, 22.36% APR (Fed average), minimum = 1% + interest, no new charges. Min is fictional. Not financial advice.\n\n▶ More money psychology on YouTube: https://www.youtube.com/@motiveloreofficial (link in bio)\n#CreditCardDebt #PersonalFinance #MoneyTips #MinimumPayment #DebtFree",
+    "at": "2026-12-11T01:00:00Z",
     "status": "pending"
   }
 ]
