@@ -1,13 +1,5 @@
 [
   {
-    "id": "EP002_F",
-    "video": "media/EP002_F.mp4",
-    "cover": "media/EP002_F.jpg",
-    "caption": "\"Worst financial decision.\" \"Best money decision.\" Same choice. 🏠\nHousel paid off his house when rates were absurdly low. Mathematically wrong, psychologically reasonable.\nSave this before your next big money decision 📌\nWould you pay off your house early?\n▶ Full guide on YouTube, link in bio\n#psychologyofmoney #personalfinance #mortgage #moneymindset #bookreview",
-    "at": "2026-12-09T17:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "EP002_G",
     "video": "media/EP002_G.mp4",
     "cover": "media/EP002_G.jpg",
@@ -125,6 +117,14 @@
     "cover": "media/EP002_E.jpg",
     "caption": "He didn't click anything. His broker sold his stock for him. 😳\n\nThat's a margin call: if a borrowed account falls too far, the broker can sell without contacting you first.\nSave this before you borrow to invest 📌\nEver used margin?\n\n▶ Full guide on YouTube: https://youtu.be/y8i6uu3N8U8 (link in bio)\n#margincall #investing #psychologyofmoney #stockmarket #personalfinance",
     "at": "2026-12-08T17:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "EP002_F",
+    "video": "media/EP002_F.mp4",
+    "cover": "media/EP002_F.jpg",
+    "caption": "\"Worst financial decision.\" \"Best money decision.\" Same choice. 🏠\n\nHousel paid off his house when rates were absurdly low. Mathematically wrong, psychologically reasonable.\nSave this before your next big money decision 📌\nWould you pay off your house early?\n\n▶ Full guide on YouTube: https://youtu.be/y8i6uu3N8U8 (link in bio)\n#psychologyofmoney #personalfinance #mortgage #moneymindset #bookreview",
+    "at": "2026-12-09T17:00:00Z",
     "status": "pending"
   }
 ]
