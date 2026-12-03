@@ -6,7 +6,6 @@
     python3 -I tools/ig.py queue EP001 A "2026-12-02 04:30" [--dry]   # time in SLT (UTC+5:30)
     python3 -I tools/ig.py probe EP001_A        # make the Reel container, wait for FINISHED, do NOT publish
     python3 -I tools/ig.py status               # queue + token check
-    python3 -I tools/ig.py refresh              # every ~45 days: token +60 days (needs it >24 h old)
   CI (GitHub Actions in the queue repo, every 15 min):
     python3 ig.py publish-due                   # env IG_TOKEN, IG_USER_ID
 
@@ -19,9 +18,10 @@ import glob, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.p
 from datetime import datetime, timedelta, timezone
 
 SLT = timezone(timedelta(hours=5, minutes=30))
-GRAPH = "https://graph.instagram.com/v27.0"
+GRAPH = "https://graph.facebook.com/v27.0"   # Unified login (Meta app "motivelore"): system-user token, no expiry
 OWNER_REPO = "Chamikajaya/ml-reels-queue"
 HANDLE = "motivelorehq"
+IG_USER_ID = "17841413677144994"
 HOME = os.path.expanduser("~/.motivelore/instagram")
 CLONE = f"{HOME}/queue-repo"
 GRACE = timedelta(hours=3)          # later than this the slot is "missed", never posted at a bad hour
@@ -70,21 +70,13 @@ def setup():
     tok = sys.stdin.read().strip()
     if len(tok) < 40:
         raise Fail("no token on stdin (copy it first, then: pbpaste | python3 -I tools/ig.py setup)")
-    me = api("GET", "me", tok, {"fields": "user_id,username"})
+    me = api("GET", IG_USER_ID, tok, {"fields": "username"})
     if me.get("username", "").lower() != HANDLE:
-        raise Fail(f"token belongs to @{me.get('username')}, expected @{HANDLE}")
-    save_creds(tok, str(me["user_id"]), me["username"])
+        raise Fail(f"token reaches @{me.get('username')}, expected @{HANDLE}")
+    save_creds(tok, IG_USER_ID, me["username"])
     secret("IG_TOKEN", tok)
-    secret("IG_USER_ID", str(me["user_id"]))
-    print(f"ok: @{me['username']} (id {me['user_id']}); saved locally and as GitHub secrets")
-
-
-def refresh():
-    c = creds()
-    r = api("GET", "https://graph.instagram.com/refresh_access_token", c["token"], {"grant_type": "ig_refresh_token"})
-    save_creds(r["access_token"], c["user_id"], c["username"])
-    secret("IG_TOKEN", r["access_token"])
-    print(f"refreshed: valid {r.get('expires_in', 0) // 86400} more days; GitHub secret updated")
+    secret("IG_USER_ID", IG_USER_ID)
+    print(f"ok: @{me['username']} (id {IG_USER_ID}); saved locally and as GitHub secrets")
 
 
 def git(*a):
@@ -163,7 +155,7 @@ def status():
         at = datetime.strptime(e["at"], ISO).replace(tzinfo=timezone.utc).astimezone(SLT)
         print(f"{e['id']:12} {e['status']:8} {at:%a %b %d %H:%M} SLT  {e.get('permalink') or e.get('error', '')}")
     c = creds()
-    print("token ok: @" + api("GET", "me", c["token"], {"fields": "username"})["username"])
+    print("token ok: @" + api("GET", c["user_id"], c["token"], {"fields": "username"})["username"])
 
 
 # ---------------------------------------------------------------- publishing (also runs in CI)
@@ -237,8 +229,6 @@ if __name__ == "__main__":
     try:
         if a[:1] == ["setup"]:
             setup()
-        elif a[:1] == ["refresh"]:
-            refresh()
         elif a[:1] == ["queue"] and len(a) == 4:
             queue(a[1], a[2].upper(), a[3], dry)
         elif a[:1] == ["probe"] and len(a) == 2:
