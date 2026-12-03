@@ -1,13 +1,5 @@
 [
   {
-    "id": "EP001_D",
-    "video": "media/EP001_D.mp4",
-    "cover": "media/EP001_D.jpg",
-    "caption": "\"GUARANTEED to triple by Friday. Reply NOW.\" 🚩🚩🚩\nThree red flags in one text. Spot them before you reply.\nSend this to the friend who'd reply \"I'm in\" 📲\nSketchiest money text you've ever gotten?\n▶ Full guide on YouTube, link in bio\n#scamalert #investing #personalfinance #moneytips #stocks",
-    "at": "2026-12-05T01:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "EP001_E",
     "video": "media/EP001_E.mp4",
     "cover": "media/EP001_E.jpg",
@@ -125,6 +117,14 @@
     "cover": "media/EP001_C.jpg",
     "caption": "$5 stock or $500 stock: which company is cheaper? 🤔\n\nGuess before the answer. Kyle didn't.\nSave this for your first stock purchase 📌\nDid you get it right?\n\n▶ Full guide on YouTube: https://youtu.be/Kd4x15vBSeQ (link in bio)\n#stockmarket #investing #stocksforbeginners #marketcap #personalfinance",
     "at": "2026-12-03T18:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "EP001_D",
+    "video": "media/EP001_D.mp4",
+    "cover": "media/EP001_D.jpg",
+    "caption": "\"GUARANTEED to triple by Friday. Reply NOW.\" 🚩🚩🚩\n\nThree red flags in one text. Spot them before you reply.\nSend this to the friend who'd reply \"I'm in\" 📲\nSketchiest money text you've ever gotten?\n\n▶ Full guide on YouTube: https://youtu.be/Kd4x15vBSeQ (link in bio)\n#scamalert #investing #personalfinance #moneytips #stocks",
+    "at": "2026-12-05T01:00:00Z",
     "status": "pending"
   }
 ]
