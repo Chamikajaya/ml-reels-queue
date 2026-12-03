@@ -1,13 +1,5 @@
 [
   {
-    "id": "EP002_B",
-    "video": "media/EP002_B.mp4",
-    "cover": "media/EP002_B.jpg",
-    "caption": "Nobody looks at the driver. They look at the car. 🚗\nHousel calls it the man in the car paradox: we buy things to be admired, but people only picture themselves in them.\nSend this to someone who's eyeing a new car 📌\nWhat's the last thing you bought to impress someone?\n▶ Full guide on YouTube, link in bio\n#psychologyofmoney #personalfinance #moneytips #statusspending #bookreview",
-    "at": "2026-12-05T17:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "EP002_C",
     "video": "media/EP002_C.mp4",
     "cover": "media/EP002_C.jpg",
@@ -125,6 +117,14 @@
     "cover": "media/EP002_A.jpg",
     "caption": "A janitor left $8 million. A Harvard banker went broke. 🤯\n\nBoth true stories open The Psychology of Money. What did the janitor know?\nSave this for your next money chat 📌\nWho would you have bet on?\n\n▶ Full guide on YouTube: https://youtu.be/y8i6uu3N8U8 (link in bio)\n#psychologyofmoney #personalfinance #moneytips #bookreview #wealth",
     "at": "2026-12-04T17:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "EP002_B",
+    "video": "media/EP002_B.mp4",
+    "cover": "media/EP002_B.jpg",
+    "caption": "Nobody looks at the driver. They look at the car. 🚗\n\nHousel calls it the man in the car paradox: we buy things to be admired, but people only picture themselves in them.\nSend this to someone who's eyeing a new car 📌\nWhat's the last thing you bought to impress someone?\n\n▶ Full guide on YouTube: https://youtu.be/y8i6uu3N8U8 (link in bio)\n#psychologyofmoney #personalfinance #moneytips #statusspending #bookreview",
+    "at": "2026-12-05T17:00:00Z",
     "status": "pending"
   }
 ]
