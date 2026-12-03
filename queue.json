@@ -1,13 +1,5 @@
 [
   {
-    "id": "SH004_BNPL",
-    "video": "media/SH004_BNPL.mp4",
-    "cover": "media/SH004_BNPL.jpg",
-    "caption": "Did you tap \"Pay in 4\" on Cyber Monday? Your last payment lands January 11. 📅\n\n\"Pay in 4\" is interest-free… so who's paying for it? 🤫\n\nHint: the store pays the lender about double what a card costs, because shoppers who split a price buy more.\n\nBefore the next sale: put all four due dates in your calendar.\n\nWhat's the weirdest thing you've seen split into 4? 👇\n\nMr. Later is fictional. Not financial advice; terms vary by provider.\n#BuyNowPayLater #PayIn4 #MoneyPsychology #PersonalFinance",
-    "at": "2026-12-07T01:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "SH005",
     "video": "media/SH005.mp4",
     "cover": null,
@@ -125,6 +117,14 @@
     "cover": "media/EP003_C.jpg",
     "caption": "Give someone $5 and they hand back $2. Would you take that deal? 🤔\n\nMJ DeMarco calls it \"five for two\": five days of work for two days of freedom. Is it a real -60% return, or just a trick?\n\nTell me below 👇\nSave this for the next time Monday hits hard 📌\n\n▶ Full review on YouTube: https://youtu.be/sQ-NQWk7qhU (link in bio)\nSource: The Millionaire Fastlane (MJ DeMarco, 2011). Independent review, not financial advice.\n#millionairefastlane #personalfinance #money",
     "at": "2026-12-11T17:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "SH004_BNPL",
+    "video": "media/SH004_BNPL.mp4",
+    "cover": "media/SH004_BNPL.jpg",
+    "caption": "Did you tap \"Pay in 4\" on Cyber Monday? Your last payment lands January 11. 📅\n\n\"Pay in 4\" is interest-free… so who's paying for it? 🤫\n\nHint: the store pays the lender about double what a card costs, because shoppers who split a price buy more.\n\nBefore the next sale: put all four due dates in your calendar.\n\nWhat's the weirdest thing you've seen split into 4? 👇\n\nMr. Later is fictional. Not financial advice; terms vary by provider.\n#BuyNowPayLater #PayIn4 #MoneyPsychology #PersonalFinance",
+    "at": "2026-12-07T01:00:00Z",
     "status": "pending"
   }
 ]
