@@ -4,6 +4,7 @@
   Local (this Mac):
     pbpaste | python3 -I tools/ig.py setup      # once: token from the clipboard -> creds + GitHub secrets
     python3 -I tools/ig.py queue EP001 A "2026-12-02 04:30" [--dry]   # time in SLT (UTC+5:30)
+    python3 -I tools/ig.py queue-file SH005 VIDEO.mp4 COVER.jpg|- caption.txt "2026-12-11 06:30"   # standalone Short
     python3 -I tools/ig.py probe EP001_A        # make the Reel container, wait for FINISHED, do NOT publish
     python3 -I tools/ig.py status               # queue + token check
   CI (GitHub Actions in the queue repo, every 15 min):
@@ -104,6 +105,11 @@ def caption_for(ep_dir, letter):
         raise Fail(f"no '### Short {letter}' in playbook.md")
     f = re.search(r"Files: `([^`]+)`", m.group(0))
     c = re.search(r"\*\*TikTok / Instagram / Facebook caption:\*\*\s*```\n(.*?)\n```", m.group(0), re.S)
+    if not c:    # no caption block (EP003 pilot): hook text of the YouTube description, then its hashtags
+        d = re.search(r"\*\*YouTube description:\*\*\s*```\n(.*?)\n```", m.group(0), re.S)
+        if d:
+            tags = [l for l in d.group(1).splitlines() if l.startswith("#")]
+            c = re.match(r"(?s)(.*)", d.group(1).split("▶")[0].strip() + ("\n" + tags[-1] if tags else ""))
     if not (f and c):
         raise Fail(f"Short {letter}: Files line or caption block not found")
     lines = c.group(1).strip().splitlines()
@@ -116,28 +122,37 @@ def queue(ep, letter, when, dry):
     if not ep_dir:
         raise Fail(f"no episode folder for {ep}")
     fname, caption = caption_for(ep_dir, letter)
-    src, cover = f"{ep_dir}/exports/shorts/{fname}", f"{ep_dir}/publishing/covers/{ep}_SHORT_{letter}_cover.jpg"
+    enqueue(f"{ep}_{letter}", f"{ep_dir}/exports/shorts/{fname}", f"{ep_dir}/publishing/covers/{ep}_SHORT_{letter}_cover.jpg",
+            caption, when, dry)
+
+
+def queue_file(qid, src, cover, capfile, when, dry):
+    """Standalone Shorts (no playbook section): video, cover (or '-' for none) and a caption file given directly."""
+    enqueue(qid, src, None if cover == "-" else cover, open(capfile, encoding="utf-8").read().strip(), when, dry)
+
+
+def enqueue(qid, src, cover, caption, when, dry):
     for p in (src, cover):
-        if not os.path.exists(p):
+        if p and not os.path.exists(p):
             raise Fail(f"missing {p}")
     at = datetime.strptime(when, "%Y-%m-%d %H:%M").replace(tzinfo=SLT).astimezone(timezone.utc)
     if at < datetime.now(timezone.utc) + timedelta(minutes=30):
         raise Fail(f"{when} SLT is less than 30 min away or in the past")
-    qid = f"{ep}_{letter}"
     et = at.astimezone(timezone(timedelta(hours=-5)))
     print(f"{qid}: goes live {when} SLT = {at.strftime(ISO)} = {et.strftime('%a %b %d %I:%M %p')} ET\n"
-          f"  video {fname}\n  caption:\n    " + caption.replace("\n", "\n    "))
+          f"  video {os.path.basename(src)}\n  caption:\n    " + caption.replace("\n", "\n    "))
     if dry:
         return
     if not os.path.isdir(f"{CLONE}/.git"):
         raise Fail(f"queue repo not cloned at {CLONE}")
     git("pull", "--rebase", "-q")
     os.makedirs(f"{CLONE}/media", exist_ok=True)
-    mp4, jpg = f"media/{qid}.mp4", f"media/{qid}.jpg"
+    mp4, jpg = f"media/{qid}.mp4", f"media/{qid}.jpg" if cover else None
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-c", "copy", "-movflags", "+faststart",
                     "-use_editlist", "0", f"{CLONE}/{mp4}"], check=True)
     probe_video(f"{CLONE}/{mp4}")
-    shutil.copy(cover, f"{CLONE}/{jpg}")
+    if cover:
+        shutil.copy(cover, f"{CLONE}/{jpg}")
     shutil.copy(os.path.abspath(__file__), f"{CLONE}/ig.py")
     q = json.load(open(f"{CLONE}/queue.json"))
     q = [e for e in q if e["id"] != qid] + [{"id": qid, "video": mp4, "cover": jpg, "caption": caption,
@@ -161,9 +176,11 @@ def status():
 # ---------------------------------------------------------------- publishing (also runs in CI)
 def container(e, token, uid):
     base = f"https://raw.githubusercontent.com/{OWNER_REPO}/main/"
-    cid = api("POST", f"{uid}/media", token, {
-        "media_type": "REELS", "video_url": base + e["video"], "cover_url": base + e["cover"],
-        "caption": e["caption"], "share_to_feed": "true", "is_ai_generated": "true"})["id"]
+    p = {"media_type": "REELS", "video_url": base + e["video"], "caption": e["caption"],
+         "share_to_feed": "true", "is_ai_generated": "true"}
+    if e.get("cover"):
+        p["cover_url"] = base + e["cover"]
+    cid = api("POST", f"{uid}/media", token, p)["id"]
     for _ in range(24):                                  # up to ~8 min
         time.sleep(20)
         s = api("GET", cid, token, {"fields": "status_code,status"})
@@ -184,7 +201,7 @@ def post(e, token, uid):
     e.update(status="posted", mediaId=mid, permalink=api("GET", mid, token, {"fields": "permalink"}).get("permalink"),
              postedAt=datetime.now(timezone.utc).strftime(ISO))
     for k in ("video", "cover"):
-        if os.path.exists(e[k]):
+        if e.get(k) and os.path.exists(e[k]):
             os.remove(e[k])
 
 
@@ -231,6 +248,8 @@ if __name__ == "__main__":
             setup()
         elif a[:1] == ["queue"] and len(a) == 4:
             queue(a[1], a[2].upper(), a[3], dry)
+        elif a[:1] == ["queue-file"] and len(a) == 6:
+            queue_file(a[1], a[2], a[3], a[4], a[5], dry)
         elif a[:1] == ["probe"] and len(a) == 2:
             probe(a[1])
         elif a[:1] == ["status"]:
