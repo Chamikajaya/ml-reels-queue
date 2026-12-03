@@ -1,13 +1,5 @@
 [
   {
-    "id": "EP001_E",
-    "video": "media/EP001_E.mp4",
-    "cover": "media/EP001_E.jpg",
-    "caption": "Your 401(k) match is a 50% return before the market does anything. 💰\nPut in 3% instead of 6%, and one box on a form costs ~$224,000.\nCheck your rate this week 📌\nDo you know yours without looking?\n▶ Full guide on YouTube, link in bio\n#401k #personalfinance #retirement #moneytips #investing",
-    "at": "2026-12-06T01:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "EP001_A",
     "video": "media/EP001_A.mp4",
     "cover": "media/EP001_A.jpg",
@@ -125,6 +117,14 @@
     "cover": "media/EP001_D.jpg",
     "caption": "\"GUARANTEED to triple by Friday. Reply NOW.\" 🚩🚩🚩\n\nThree red flags in one text. Spot them before you reply.\nSend this to the friend who'd reply \"I'm in\" 📲\nSketchiest money text you've ever gotten?\n\n▶ Full guide on YouTube: https://youtu.be/Kd4x15vBSeQ (link in bio)\n#scamalert #investing #personalfinance #moneytips #stocks",
     "at": "2026-12-05T01:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "EP001_E",
+    "video": "media/EP001_E.mp4",
+    "cover": "media/EP001_E.jpg",
+    "caption": "Your 401(k) match is a 50% return before the market does anything. 💰\n\nPut in 3% instead of 6%, and one box on a form costs ~$224,000.\nCheck your rate this week 📌\nDo you know yours without looking?\n\n▶ Full guide on YouTube: https://youtu.be/Kd4x15vBSeQ (link in bio)\n#401k #personalfinance #retirement #moneytips #investing",
+    "at": "2026-12-06T01:00:00Z",
     "status": "pending"
   }
 ]
