@@ -26,7 +26,7 @@ IG_USER_ID = "17841413677144994"
 HOME = os.path.expanduser("~/.motivelore/instagram")
 CLONE = f"{HOME}/queue-repo"
 GRACE = timedelta(hours=3)          # later than this the slot is "missed", never posted at a bad hour
-CTA = "▶ Full guide on YouTube, link in bio"
+CHANNEL = "https://www.youtube.com/@motiveloreofficial"
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 
 
@@ -98,6 +98,15 @@ def probe_video(p):
         raise Fail(f"{p}: moov must precede mdat and no edit lists")
 
 
+def cta_for(ep_dir):
+    """Full-guide line with the episode's long-form URL (not clickable on Instagram, so it also says link in bio)."""
+    try:
+        vid = json.load(open(f"{ep_dir}/publishing/youtube_uploads.json"))["LONG"]["videoId"]
+        return f"▶ Full guide on YouTube: https://youtu.be/{vid} (link in bio)"
+    except (OSError, KeyError):
+        return f"▶ More on YouTube: {CHANNEL} (link in bio)"
+
+
 def caption_for(ep_dir, letter):
     t = open(f"{ep_dir}/publishing/playbook.md", encoding="utf-8").read()
     m = re.search(rf"^### Short {letter} — .*?(?=^### Short |^## )", t, re.S | re.M)
@@ -114,7 +123,7 @@ def caption_for(ep_dir, letter):
         raise Fail(f"Short {letter}: Files line or caption block not found")
     lines = c.group(1).strip().splitlines()
     i = len(lines) - 1 if lines[-1].lstrip().startswith("#") else len(lines)   # CTA goes above the hashtags
-    return f.group(1), "\n".join(lines[:i] + [CTA] + lines[i:])
+    return f.group(1), "\n".join([lines[0], ""] + lines[1:i] + ["", cta_for(ep_dir)] + lines[i:])
 
 
 def queue(ep, letter, when, dry):

@@ -1,13 +1,5 @@
 [
   {
-    "id": "EP001_C",
-    "video": "media/EP001_C.mp4",
-    "cover": "media/EP001_C.jpg",
-    "caption": "$5 stock or $500 stock: which company is cheaper? 🤔\nGuess before the answer. Kyle didn't.\nSave this for your first stock purchase 📌\nDid you get it right?\n▶ Full guide on YouTube, link in bio\n#stockmarket #investing #stocksforbeginners #marketcap #personalfinance",
-    "at": "2026-12-03T18:00:00Z",
-    "status": "pending"
-  },
-  {
     "id": "EP001_D",
     "video": "media/EP001_D.mp4",
     "cover": "media/EP001_D.jpg",
@@ -125,6 +117,14 @@
     "cover": null,
     "caption": "Your credit card statement has a warning box. Researchers found fewer than 1 in 100 accounts switched to the payment it suggests. 📦\n\nPay only the minimum on $5,000 and it takes about 15 years and roughly $7,600 in interest. Pay a fixed $143 instead (the very same first minimum) and it's under 5 years and about $3,200.\n\nWhy? $93 of that first payment is interest. Only $50 touches the debt.\n\nFind the box on your statement tonight. Have you ever actually read it? 👇\n\nExample: $5,000 balance, 22.36% APR (Fed average), minimum = 1% + interest, no new charges. Min is fictional. Not financial advice.\n\n▶ More money psychology on YouTube, link in bio\n#CreditCardDebt #PersonalFinance #MoneyTips #MinimumPayment #DebtFree",
     "at": "2026-12-11T01:00:00Z",
+    "status": "pending"
+  },
+  {
+    "id": "EP001_C",
+    "video": "media/EP001_C.mp4",
+    "cover": "media/EP001_C.jpg",
+    "caption": "$5 stock or $500 stock: which company is cheaper? 🤔\n\nGuess before the answer. Kyle didn't.\nSave this for your first stock purchase 📌\nDid you get it right?\n\n▶ Full guide on YouTube: https://youtu.be/Kd4x15vBSeQ (link in bio)\n#stockmarket #investing #stocksforbeginners #marketcap #personalfinance",
+    "at": "2026-12-03T18:00:00Z",
     "status": "pending"
   }
 ]
