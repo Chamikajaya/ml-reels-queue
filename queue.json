@@ -154,7 +154,8 @@
     "cover": "media/EP004_F.jpg",
     "caption": "5 money rules carved in clay in ancient Babylon. 📜\n\nPay yourself first. Track every coin. Name your brick maker. Move the first coin today. 10 / 70 / 20.\nScreenshot this and start one this week 📌\nWhich one first? 👇\n\n▶ More on YouTube: https://www.youtube.com/@motiveloreofficial (link in bio)\n#moneyrules #personalfinance #moneytips #bookreview #budgeting",
     "at": "2026-12-12T23:00:00Z",
-    "status": "pending"
+    "status": "error",
+    "error": "POST https://graph.facebook.com/v27.0/17841413677144994/media_publish -> 500: {\"error\":{\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"AZ2Um3BdYDKVS1X0kmWpMR-\"}}"
   },
   {
     "id": "EP005_A",
